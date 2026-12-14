@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>White Water II — A short film</title>
+<meta name="description" content="A great white closes in on a humpback in a 33-second underwater chase. An original animated short.">
+<meta property="og:image" content="https://toodummy.github.io/white-water-ii-film/poster.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#010709;color:#f4ffff;font:14px Arial,sans-serif}
+main,video{position:fixed;inset:0;width:100%;height:100%}video{object-fit:contain;background:black}
+main{display:flex;flex-direction:column;justify-content:space-between;padding:6vh 6vw 8vh;background:linear-gradient(0deg,#01090ff7,transparent 62%),linear-gradient(180deg,#01111877,transparent 22%),url(poster.jpg) center/cover}
+header,footer,button{display:flex;align-items:center;gap:16px}header,footer{justify-content:space-between}
+small,a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#d1eaef}
+h1{font:400 clamp(49px,9.6vw,180px)/1 Georgia,serif;letter-spacing:-.065em;margin:0 0 4vh}h1 i{font-weight:400;color:#96d5e2}
+button{cursor:pointer;border:none;background:#f2fbfc;color:#041b24;border-radius:50px;padding:17px 26px;font:600 15px Arial}button:hover{background:#ade6f1}a{text-underline-offset:6px}
+[hidden]{display:none}body.playing main{display:none}#back{position:fixed;top:4%;right:4%;background:#00121bbb;color:white;padding:12px 18px}body:not(.playing) #back{display:none}
+@media(max-aspect-ratio:4/5){main{background-size:cover,cover,125% auto;background-position:center,center,40% 30%;background-repeat:no-repeat;background-color:#01090f;background-image:linear-gradient(0deg,#01090f 31%,transparent 61%),linear-gradient(180deg,#01090f 9%,transparent 26%),url(poster.jpg)}h1{font-size:13.5vw}small,a{font-size:9px}}
+</style>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="white-water-ii.mp4" aria-label="White Water II"></video>
+<main><header><small>Animated short</small><small>00:33 &nbsp; / &nbsp; 1080p</small></header>
+<section><h1>White Water <i>II</i></h1><footer><button id="watch">▶ &nbsp; Play film</button><a href="white-water-ii.mp4" download>Download ↓</a></footer></section></main>
+<button id="back" aria-label="Close film">✕</button>
+<script>
+const v=document.querySelector('video'),play=document.querySelector('#watch'),back=document.querySelector('#back');
+play.onclick=()=>{document.body.classList.add('playing');v.currentTime=0;v.play().catch(()=>{});v.focus()};
+back.onclick=()=>{v.pause();document.body.classList.remove('playing');play.focus()};
+v.onended=()=>{play.textContent='▶  Replay film';back.click()};
+onkeydown=e=>{if(e.key==='Escape'&&!document.fullscreenElement)back.click()};
+</script></html>
